@@ -11,7 +11,9 @@
 
 其余配置与官方 filesystem 提供方保持一致，使用当前机器默认 DSH/Agents 目录或显式配置的路径；包内没有机器专用路径。每个预设只启用一个名为 `filesystem` 的提供方。自定义预设需要把其技能提供方改为本包；预设自定义配置需保留。
 
-安装包通过 `dsh.bundle` 禁用宿主 `skill-filesystem` 行，并替换 standard、ptc、cordis 三个 Web 预设内的扫描器。minimal 继续不提供本地技能。预设配置基于 DSH 0.2.1-rc.3，保留其他插件配置；升级宿主需运行预设对比测试。v0.1.0 只替换宿主行，遗漏预设扫描器，会导致实际聊天仍慢。卸载时由受管 bundle 重组恢复官方行。跨机交付使用环境同步的插件清单、递增版本与已推送的完整 Git SHA，不复制运行目录文件。
+安装包通过 `dsh.bundle` 禁用宿主 `skill-filesystem` 行，并替换 standard、ptc、cordis 三个 Web 预设内的扫描器。minimal 继续不提供本地技能。预设配置与当前受测 DSH 0.2.2-alpha.3（`3b0c646a175458e02743db1053f43fd34bad15b7`）一致，仅替换技能提供方，并保留 `tool-fs.applyPatch: false`；升级宿主需运行预设对比测试。v0.1.0 只替换宿主行，遗漏预设扫描器，会导致实际聊天仍慢。卸载时由受管 bundle 重组恢复官方行。跨机交付使用环境同步的插件清单、递增版本与已推送的完整 Git SHA，不复制运行目录文件。
+
+受测环境：Windows x64 源码 Web、Cordis 4.0.6-alpha.2、Node 24.15.0、npm 11.12.1、pnpm 11.28.5。本次不声明旧宿主或其他平台矩阵；正式安装与运行验收独立记录。
 
 构建：设置开发环境的 `DSH_SOURCE_ROOT` 后执行 `npm run build`。测试执行 `npm test`。
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3
+
+- Align standard, ptc and cordis presets with the tested DSH 0.2.2-alpha.3 source Web composition, preserving the explicit filesystem patch-tool setting.
+- Keep every other shipped preset configuration and prompt unchanged; validate against the current Core preset definitions.
+
 ## 0.1.2
 
 - Replace scoped skill providers in standard, ptc and cordis Web presets, and defer the optional filesystem dependency.
