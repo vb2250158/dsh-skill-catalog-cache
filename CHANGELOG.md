@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4
+
+- Preserve the RC.2 standard, PTC and Cordis tools, bundled skills and filters alongside the existing filesystem patch-tool setting.
+- Use the official filesystem provider for lookups that specify an execution host. Local watched skill catalogs still share completed scans.
+
 ## 0.1.3
 
 - Align standard, ptc and cordis presets with the tested DSH 0.2.2-alpha.3 source Web composition, preserving the explicit filesystem patch-tool setting.

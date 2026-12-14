@@ -33,6 +33,7 @@ async function fixture(options = {}) {
   ctx.fs.listDir = async (...args) => { listCalls += 1; return await originalList(...args) }
   const fiber = await ctx.plugin(Plugin, {
     includeDefaultRoots: false, customSkillDirs: [skills], watch: true,
+    dshHome: join(root, 'test-dsh-home'), agentsHome: join(root, 'test-agents-home'),
     watchStabilityThresholdMs: 20, watchPollIntervalMs: 10, ...options,
   })
   return { ctx, root, skills, fiber, fsFiber, calls: () => listCalls }
@@ -185,6 +186,19 @@ test('an unmapped execution filesystem does not retain a shared host catalog', a
   const calls = f.calls()
   await f.ctx.skills.snapshot({ cwd: f.root, scope: {} })
   assert.ok(f.calls() > calls)
+})
+
+test('a sole named execution host cannot reuse a local project or user skill with the same name', async () => {
+  const f = await fixture({ includeDefaultRoots: true })
+  await put(join(f.root, '.dsh/skills'), 'private-project', 'Local project skill')
+  f.ctx.provide('toolExecHosts', { allowHostSwitch: false })
+  const local = await f.ctx.skills.list({ cwd: f.root, scope: {} })
+  assert.ok(local.some(skill => skill.name === 'private-project'))
+  const lookup = { cwd: f.root, host: 'synthetic-unavailable', scope: {} }
+  const remote = await f.ctx.skills.snapshot(lookup)
+  assert.equal(remote.complete, false)
+  assert.deepEqual(remote.skills, [])
+  assert.equal(await f.ctx.skills.get('private-project', lookup), undefined)
 })
 
 test('retargeting a watched root junction refreshes the shared catalog', async () => {

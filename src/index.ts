@@ -20,6 +20,7 @@ import type Schema from '@deepseek-ai/schemastery'
 import { parse as parseYaml } from 'yaml'
 import type { FileSystem, FsDirEntry, FsTarget } from '@deepseek-ai/dsh-fs'
 import { canonicalizeWatchPath, resolveAgentsHome, resolveDshHome } from '@deepseek-ai/dsh-home-paths'
+import { FileSystemSkillProvider as ExecHostSkillProvider } from '@deepseek-ai/dsh-skill-filesystem'
 import {
   BUNDLED_SKILL_RANK,
   isSkillName,
@@ -172,12 +173,13 @@ export class FileSystemSkillProvider implements SkillProvider {
   private readonly cacheEnabled: boolean
   private readonly watchManager: SkillWatchManager
   private readonly bundledSkillDir: string | undefined
+  private execHostProvider: ExecHostSkillProvider | undefined
   private disposal: Promise<void> | undefined
 
   constructor(
     private readonly ctx: Context,
     private readonly control: SkillProviderControl,
-    config: Config = {},
+    private readonly config: Config = {},
   ) {
     this.lifecycleSignal = control.signal
     this.name = config.providerName ?? 'filesystem'
@@ -214,6 +216,7 @@ export class FileSystemSkillProvider implements SkillProvider {
   async list(options: SkillLookupOptions): Promise<SkillCandidate[] | SkillProviderObservation> {
     this.lifecycleSignal.throwIfAborted()
     if (this.disposal !== undefined) throw new Error('skill-catalog-cache: provider is disposed')
+    if (options.host !== undefined) return await this.executionHostProvider().list(options)
     const roots = await this.roots(options.cwd)
     let complete = true
     try {
@@ -261,6 +264,7 @@ export class FileSystemSkillProvider implements SkillProvider {
    * @returns the full local skill, or `undefined` if the file disappeared.
    */
   async get(candidate: SkillCandidate, options: SkillLookupOptions): Promise<SkillDefinition | undefined> {
+    if (options.host !== undefined) return await this.executionHostProvider().get(candidate, options)
     const locator = candidate.locator as LocalLocator
     const parsed = await parseSkillFile(locator.path, this.ctx, options.signal, candidate.source === 'bundled')
     if (parsed === undefined) return undefined
@@ -284,6 +288,7 @@ export class FileSystemSkillProvider implements SkillProvider {
    */
   observeHostMutation(path: string): void {
     this.watchManager.observeHostMutation(path)
+    this.execHostProvider?.observeHostMutation(path)
   }
 
   /**
@@ -292,8 +297,12 @@ export class FileSystemSkillProvider implements SkillProvider {
    */
   dispose(): Promise<void> {
     this.catalogCache.clear()
-    this.disposal ??= this.watchManager.dispose()
+    this.disposal ??= Promise.all([this.watchManager.dispose(), this.execHostProvider?.dispose()]).then(() => undefined)
     return this.disposal
+  }
+
+  private executionHostProvider(): ExecHostSkillProvider {
+    return this.execHostProvider ??= new ExecHostSkillProvider(this.ctx, this.control, this.config)
   }
 
   /** Discard summaries when the optional filesystem service changes. */
