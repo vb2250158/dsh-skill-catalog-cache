@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.5
+
+- Keep progress updates in the RC.3 standard preset. Use 0.1.4 for RC.2.
+- 保留 RC.3 标准预设的进度更新。RC.2 继续使用 0.1.4。
+
 ## 0.1.4
 
 - Preserve the RC.2 standard, PTC and Cordis tools, bundled skills and filters alongside the existing filesystem patch-tool setting.
