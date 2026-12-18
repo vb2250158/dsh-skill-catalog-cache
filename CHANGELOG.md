@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.6
+
+- Match the RC.4 standard, PTC and Cordis presets. Keep the cached skill provider and `tool-fs.applyPatch: false`. Use 0.1.5 for RC.3.
+- 同步 RC.4 的 standard、PTC 和 Cordis 预设，保留技能缓存和 `tool-fs.applyPatch: false`。RC.3 继续使用 0.1.5。
+
 ## 0.1.5
 
 - Keep progress updates in the RC.3 standard preset. Use 0.1.4 for RC.2.

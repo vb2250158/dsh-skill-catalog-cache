@@ -191,10 +191,11 @@ test('an unmapped execution filesystem does not retain a shared host catalog', a
 test('a sole named execution host cannot reuse a local project or user skill with the same name', async () => {
   const f = await fixture({ includeDefaultRoots: true })
   await put(join(f.root, '.dsh/skills'), 'private-project', 'Local project skill')
-  f.ctx.provide('toolExecHosts', { allowHostSwitch: false })
   const local = await f.ctx.skills.list({ cwd: f.root, scope: {} })
   assert.ok(local.some(skill => skill.name === 'private-project'))
-  const lookup = { cwd: f.root, host: 'synthetic-unavailable', scope: {} }
+  const lookup = { cwd: f.root, host: 'synthetic-unavailable', hostIsOnlyMachine: true, scope: {} }
+  const switchable = await f.ctx.skills.list({ ...lookup, hostIsOnlyMachine: false })
+  assert.ok(switchable.some(skill => skill.name === 'alpha'))
   const remote = await f.ctx.skills.snapshot(lookup)
   assert.equal(remote.complete, false)
   assert.deepEqual(remote.skills, [])
