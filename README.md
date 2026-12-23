@@ -11,9 +11,9 @@
 
 其余配置与官方 filesystem 提供方保持一致，使用当前机器默认 DSH/Agents 目录或显式配置的路径；包内没有机器专用路径。每个预设只启用一个名为 `filesystem` 的提供方。自定义预设需要把其技能提供方改为本包；预设自定义配置需保留。
 
-安装包通过 `dsh.bundle` 禁用宿主 `skill-filesystem` 行，并替换 standard、ptc、cordis 三个 Web 预设内的扫描器。minimal 继续不提供本地技能。预设基于 DSH 0.3.0-rc.4（`9e7a0955611d0ce6ad198b8b750cbb90ee1d120b`），保留 standard 的进度更新和原有的 `tool-fs.applyPatch: false`。RC.3 使用插件 0.1.5，RC.2 使用插件 0.1.4。升级宿主时运行预设对比测试。卸载时由受管 bundle 重组恢复官方行。跨机交付使用环境同步的插件清单、递增版本与已推送的完整 Git SHA。
+安装包通过 `dsh.bundle` 禁用宿主 `skill-filesystem` 行，并替换 standard、ptc、cordis 三个 Web 预设内的扫描器。minimal 继续不提供本地技能。预设基于 DSH 0.4.0-alpha.1（`c6539ebc8944965a06ebcc78df817f79feaea9fb`），保留以上三个预设的进度更新和原有的 `tool-fs.applyPatch: false`。RC.3 使用插件 0.1.5，RC.2 使用插件 0.1.4。升级宿主时运行预设对比测试。卸载时由受管 bundle 重组恢复官方行。跨机交付使用环境同步的插件清单、递增版本与已推送的完整 Git SHA。
 
-The RC.4 Web presets use the cached filesystem provider and keep `tool-fs.applyPatch: false`. Named execution hosts follow the official provider’s `hostIsOnlyMachine` option.
+The standard, PTC and Cordis Web presets in DSH 0.4.0-alpha.1 use the cached filesystem provider, retain progress updates and keep `tool-fs.applyPatch: false`. Named execution hosts follow the official provider’s `hostIsOnlyMachine` option.
 
 受测环境为 Windows x64 源码 Web、Node 24.22.3、pnpm 11.28.5。正式安装与运行验收独立记录。
 

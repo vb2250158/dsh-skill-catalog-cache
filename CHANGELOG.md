@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.7 (2026-12-23)
+
+- 同步 Web 的 PTC 和 Cordis 预设中的进度提示，保留文件工具配置和技能目录缓存。
+- Keep progress updates in the PTC and Cordis presets alongside the existing file tools and cached skills.
+- 插件安装清单新增 DSH 0.4.0-alpha.1、Cordis 4.2.2-alpha.1、Schemastery 3.20.2-alpha.1，保留原版本范围。
+- The plugin manifest now accepts DSH 0.4.0-alpha.1, Cordis 4.2.2-alpha.1, Schemastery 3.20.2-alpha.1. Previous version ranges remain in the manifest.
+
 ## 0.1.6
 
 - Match the RC.4 standard, PTC and Cordis presets. Keep the cached skill provider and `tool-fs.applyPatch: false`. Use 0.1.5 for RC.3.
