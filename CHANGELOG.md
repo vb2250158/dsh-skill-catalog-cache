@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.8 (2026-12-23)
+
+- 插件安装清单新增 Cordis 4.2.2-alpha.3、Schemastery 3.20.2-alpha.3，保留原版本范围。
+- The plugin manifest now accepts Cordis 4.2.2-alpha.3, Schemastery 3.20.2-alpha.3. Previous version ranges remain in the manifest.
+
 ## 0.1.7 (2026-12-23)
 
 - 同步 Web 的 PTC 和 Cordis 预设中的进度提示，保留文件工具配置和技能目录缓存。
