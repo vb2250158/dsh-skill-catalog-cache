@@ -20,3 +20,5 @@ The standard, PTC and Cordis Web presets in DSH 0.4.0-alpha.2 use the cached fil
 构建：设置开发环境的 `DSH_SOURCE_ROOT` 后执行 `npm run build`。测试执行 `npm test`。
 
 本插件的文件发现和监听实现基于 MIT 许可的 DeepSeek Harness `packages/skill/skill-filesystem/src/index.ts`，保留上游许可。维护差异包括有界并发、监听资源过滤、提供方级目录缓存与生命周期失效。上游实现变化时需要重新核对这些行为及回归测试。
+
+> 0.1.10 的兼容目标为 DSH 0.4.0-rc.1（上游 a27af8b2726eccfcbdbffc1c79b5100248bb81bc）；测试与部署结果待单独确认。
